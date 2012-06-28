@@ -86,6 +86,34 @@ Server code:
 		}
 	}
 
+Web.xml:
+
+	<?xml version="1.0" encoding="UTF-8"?>
+	<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://java.sun.com/xml/ns/javaee" xmlns:web="http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd" xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd" id="WebApp_ID" version="2.5">
+	  <display-name>RegularEchoServlet</display-name>
+	  <welcome-file-list>
+		<welcome-file>index.html</welcome-file>
+		<welcome-file>index.htm</welcome-file>
+		<welcome-file>index.jsp</welcome-file>
+		<welcome-file>default.html</welcome-file>
+		<welcome-file>default.htm</welcome-file>
+		<welcome-file>default.jsp</welcome-file>
+	  </welcome-file-list>
+	  <servlet>
+		<description>Regular Echo Servlet using Servlet v25</description>
+		<display-name>EchoServlet</display-name>
+		<servlet-name>EchoServlet</servlet-name>
+		<servlet-class>ppackage.EchoServlet</servlet-class>
+	  </servlet>
+	  <servlet-mapping>
+		<servlet-name>EchoServlet</servlet-name>
+		<url-pattern>/EchoServlet</url-pattern>
+	  </servlet-mapping>
+	</web-app>
+
+Use this connector in server.xml:
+
+    <Connector connectionTimeout="20000" port="8081" protocol="org.apache.coyote.http11.Http11NioProtocol" redirectPort="8443"/>
+
 ## Vert.x
 Server code:
-
