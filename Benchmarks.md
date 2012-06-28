@@ -1,5 +1,5 @@
 Here are some results of benchmarks on RestExpress...
 ## Echo Benchmark
-This simple benchmark compares the RestExpress Echo example application against echo implementations in the three other environments mentioned below.
-# The Field
-Compared against NodeJS (version ), Tomcat (version ), Vert.x (version ).  Utilized a custom tuned version of HttPerf per the directions at: 
+This simple benchmark compares the RestExpress Echo example application against echo implementations in three other environments.  This benchmark compares RestExpress to NodeJS (version ), Tomcat (version ), Vert.x (version ).  The client utilized a custom tuned version of HttPerf per the directions at: 
+
+See the results here
