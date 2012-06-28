@@ -1,1 +1,1 @@
-Welcome to the RestExpress wiki!
+View RestExpress benchmark results [here](https://github.com/RestExpress/RestExpress/wiki/Benchmarks).
