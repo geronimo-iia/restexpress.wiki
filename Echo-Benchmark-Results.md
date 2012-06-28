@@ -17,3 +17,5 @@ The number of connections handled by the server.
 The number of seconds that user processes utilized the processor during the test.
 ## CPU Usage (%)
 The percentage of CPU utilized by user processes during the test.
+## Network I/O (KB/s)
+The amount of network traffic (per second) during the test.
