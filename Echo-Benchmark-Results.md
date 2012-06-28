@@ -5,9 +5,14 @@ _httperf --timeout=5 --client=0/1 --server=10.180.211.162 --port=8080 --uri=/?va
 
 The test configuration can be seen [here](https://github.com/RestExpress/RestExpress/wiki/Echo-Benchmark-Configuration).
 
+## Test Duration (s)
+The number of seconds the test ran to complete the required number of requests.
 ## Request Rate (req/s)
-## Reply Time (s)
+The number of requests per second handled by the server.
+## Reply Time (ms)
+The number of milliseconds it took the server to reply.
 ## Connection Rate (conn/s)
+The number of connections handled by the server.
 ## CPU Time (s)
 The number of seconds that user processes utilized the processor during the test.
 ## CPU Usage (%)
