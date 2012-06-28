@@ -36,3 +36,56 @@ Server code:
 
 ## Tomcat
 Server code:
+
+	package ppackage;
+	
+	import java.io.IOException;
+	
+	import javax.servlet.ServletException;
+	import javax.servlet.http.HttpServlet;
+	import javax.servlet.http.HttpServletRequest;
+	import javax.servlet.http.HttpServletResponse;
+	
+	/**
+	 * Servlet implementation class EchoServlet
+	 */
+	public class EchoServlet
+	extends HttpServlet 
+	{
+		private static final long serialVersionUID = 1L;
+		
+		/**
+		 * @see HttpServlet#HttpServlet()
+		 */
+		public EchoServlet() 
+		{
+			super();
+		}
+	
+		
+		/**
+		 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
+		 * 
+		 * to get here use something like this
+		 * http://localhost:8080/RegularEchoServlet/EchoServlet?echo=Hello
+		 */
+		protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException 
+		{
+			response.setStatus(200);
+			response.addHeader("Content-Type", "text/xml");
+			String echo = request.getParameter("echo");
+					
+			if (echo == null)
+			{
+				response.getOutputStream().print("<http_test><error>no value specified</error></http_test>");
+			}
+			else
+			{
+				response.getOutputStream().print(String.format("<http_test><value>%s</value></http_test>", echo));			
+			}
+		}
+	}
+
+## Vert.x
+Server code:
+
