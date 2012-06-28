@@ -8,3 +8,7 @@ The test configuration can be seen [here](https://github.com/RestExpress/RestExp
 ## Request Rate (req/s)
 ## Reply Time (s)
 ## Connection Rate (conn/s)
+## CPU Time (s)
+The number of seconds that user processes utilized the processor during the test.
+## CPU Usage (%)
+The percentage of CPU utilized by user processes during the test.
