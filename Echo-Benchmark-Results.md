@@ -7,9 +7,15 @@ The test configuration can be seen [here](https://github.com/RestExpress/RestExp
 
 ## Request Rate (req/s)
 The number of requests per second handled by the server.
+<img src=https://s3.amazonaws.com/cdn.restexpress.com/img/benchmarks/20120628/restexpress-benchmarks-requestrate.png>
+## Connection Time (ms)
+<img src=https://s3.amazonaws.com/cdn.restexpress.com/img/benchmarks/20120628/restexpress-benchmarks-connectiontime.png>
 ## Reply Time (ms)
 The number of milliseconds it took the server to reply.
+<img src=https://s3.amazonaws.com/cdn.restexpress.com/img/benchmarks/20120628/restexpress-benchmarks-replytime.png>
 ## Connection Rate (conn/s)
 The number of connections handled by the server.
+<img src=https://s3.amazonaws.com/cdn.restexpress.com/img/benchmarks/20120628/restexpress-benchmarks-connectionrate.png>
 ## Network I/O (KB/s)
 The amount of network traffic (per second) during the test.
+<img src=https://s3.amazonaws.com/cdn.restexpress.com/img/benchmarks/20120628/restexpress-benchmarks-netio.png>
