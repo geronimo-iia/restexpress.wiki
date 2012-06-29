@@ -5,6 +5,53 @@ Compared against NodeJS (version ), Tomcat (version ), Vert.x (version ).  Utili
 **Server:** Virtual w/ 2 cores and ?? memory  
 **Client:** Single core Pentium 4 with 512MB memory
 
+## RestExpress
+Server code:
+
+	package com.strategicgains.restexpress.echo;
+	
+	import org.jboss.netty.handler.codec.http.HttpMethod;
+	
+	import com.strategicgains.restexpress.Request;
+	import com.strategicgains.restexpress.Response;
+	import com.strategicgains.restexpress.RestExpress;
+	
+	/**
+	 * @author toddf
+	 * @since June 29, 2012
+	 */
+	public class Echo
+	{
+		public static void main(String[] args)
+		{
+			RestExpress server = new RestExpress()
+				.setName("Echo");
+			
+			server.uri("/echo", new Object()
+			{
+				public String read(Request req, Response res)
+				{
+					String value = req.getRawHeader("echo");
+					res.setContentType("text/xml");
+					
+					if (value == null)
+					{
+						return "<http_test><error>no value specified</error></http_test>";
+					}
+					else
+					{
+						return String.format("<http_test><value>%s</value></http_test>", value);
+					}
+				}
+			})
+			.method(HttpMethod.GET)
+			.noSerialization();
+			
+			server.bind(8000);
+			server.awaitShutdown();
+		}
+	}
+
 ## NodeJS
 Server code:
 
