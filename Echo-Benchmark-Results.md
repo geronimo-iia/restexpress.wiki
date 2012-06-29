@@ -6,16 +6,17 @@ _httperf --timeout=5 --client=0/1 --server=10.180.211.162 --port=8080 --uri=/?va
 The test configuration can be seen [here](https://github.com/RestExpress/RestExpress/wiki/Echo-Benchmark-Configuration).
 
 ## Request Rate (req/s)
-The number of requests per second handled by the server.
+The rate at which HTTP requests were issued to the server.
 <img src=https://s3.amazonaws.com/cdn.restexpress.com/img/benchmarks/20120628/restexpress-benchmarks-requestrate.png>
 ## Connection Time (ms)
+The average time it took to establish a TCP connection.
 <img src=https://s3.amazonaws.com/cdn.restexpress.com/img/benchmarks/20120628/restexpress-benchmarks-connectiontime.png>
 ## Reply Time (ms)
-The number of milliseconds it took the server to reply.
+How long (in milliseconds) it took for the server to respond to the request.
 <img src=https://s3.amazonaws.com/cdn.restexpress.com/img/benchmarks/20120628/restexpress-benchmarks-replytime.png>
 ## Connection Rate (conn/s)
-The number of connections handled by the server.
+The number of connections per second issued by the test (and conversely, handled by the server).
 <img src=https://s3.amazonaws.com/cdn.restexpress.com/img/benchmarks/20120628/restexpress-benchmarks-connectionrate.png>
 ## Network I/O (KB/s)
-The amount of network traffic (per second) during the test.
+The average amount of network traffic (in kilobytes per second) during the test.
 <img src=https://s3.amazonaws.com/cdn.restexpress.com/img/benchmarks/20120628/restexpress-benchmarks-netio.png>
