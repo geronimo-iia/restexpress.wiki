@@ -5,6 +5,8 @@ Compared against NodeJS (version ), Tomcat (version ), Vert.x (version ).  Utili
 **Server:** Virtual w/ 2 cores and ?? memory  
 **Client:** Single core Pentium 4 with 512MB memory
 
+[HttPerf](http://www.hpl.hp.com/research/linux/httperf/) was utilized on the client to issue requests to the server.  HttpPerf was modified for ports [via these directions](http://gom-jabbar.org/articles/2009/02/04/httperf-and-file-descriptors)
+
 ## RestExpress
 Server code:
 
