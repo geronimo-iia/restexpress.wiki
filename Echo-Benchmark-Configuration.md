@@ -93,28 +93,12 @@ Server code:
 	import javax.servlet.http.HttpServletRequest;
 	import javax.servlet.http.HttpServletResponse;
 	
-	/**
-	 * Servlet implementation class EchoServlet
-	 */
 	public class EchoServlet
 	extends HttpServlet 
 	{
-		private static final long serialVersionUID = 1L;
-		
 		/**
-		 * @see HttpServlet#HttpServlet()
-		 */
-		public EchoServlet() 
-		{
-			super();
-		}
-	
-		
-		/**
-		 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
-		 * 
-		 * to get here use something like this
-		 * http://localhost:8080/RegularEchoServlet/EchoServlet?echo=Hello
+		 * To get here use something like this:
+		 * http://localhost:8081/RegularEchoServlet/EchoServlet?echo=Hello
 		 */
 		protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException 
 		{
