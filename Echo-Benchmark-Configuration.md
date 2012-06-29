@@ -148,3 +148,15 @@ Use this connector in server.xml:
 
 ## Vert.x
 Server code:
+
+	load('vertx.js');
+	
+	vertx.createHttpServer().requestHandler(function(req) {
+		req.response.putHeader('Content-Type', 'text/xml');
+		var value = req.params().value;
+		if (value == undefined) {
+			req.response.end('<http_test><error>no value specified</error></http_test>');
+		} else {
+			req.response.end('<http_test><value>' + value + '</value></http_test>');
+		}
+	}).listen(8181);
