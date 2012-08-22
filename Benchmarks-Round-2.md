@@ -1,4 +1,6 @@
-The question was raised regarding the [previously-published benchmarks](https://github.com/RestExpress/RestExpress/wiki/Echo-Benchmark-Results) as to why the NIO HTTP connector for Tomcat was used, suggesting that the APR connector is faster since it's native. Fair enough. Now to setup a new test environment, this time on physical boxes (instead of virtuals).
+The question was raised regarding the [previously-published benchmarks](https://github.com/RestExpress/RestExpress/wiki/Echo-Benchmark-Results) as to why the NIO HTTP connector for Tomcat was used, suggesting that the APR connector is faster since it's native, compiled code. Fair enough--good job making me sweat, Tomcat experts! Now to setup a new test environment, this time on physical boxes (instead of virtuals like last time).
+
+BTW, a **special thanks to [Pearson eCollege](http://www.ecollege.com/)** for providing the hardware, time and support for these tests!
 
 Server
 ======
@@ -19,7 +21,7 @@ This script was used on the client to run HttPerf repeatably to generate the out
     cat /dev/null > $4
     ulimit -n 65535
     
-    for i in {2000..6000..25}
+    for i in {5000..10000..100}
     do
     	httperf --timeout=5 --client=0/1 --server=$1 --port=$2 --uri=$3 --rate=$i --num-conns=5000 --num-calls=10 >> $4
     
@@ -32,14 +34,14 @@ This script was used on the client to run HttPerf repeatably to generate the out
     	fi
     done
 
-Note the values in the 'for' loop (2000 - 6000).  Since these machines are considerably beefier than the [previous test environment](https://github.com/RestExpress/RestExpress/wiki/Echo-Benchmark-Configuration), we had to generate considerably more load, since 40,0000 req/s didn't show any deterioration in performance, response times, etc.  Additionally, because each run of HttPerf consumes 5000 connections/ports, and for whatever reason we didn't seem to get more than 30,000 ports available at a time, the script waits three minutes for connections to bleed off once a more-than 20,000 connections are in use (most likely in TIME_WAIT state) for the server port under test. I know there's a way to fix this with server config, but figured 30,000 was decent enough for these tests.  However, it caused some JVM warm-up issues or GC pauses for RestExpress, as near as I can guess.  Note the spikes in the charts below.
+Note the values in the 'for' loop (5000 - 10,000).  Since these machines are considerably beefier than the [previous test environment](https://github.com/RestExpress/RestExpress/wiki/Echo-Benchmark-Configuration), we had to generate considerably more load, since 40,0000 req/s didn't show any deterioration in performance, response times, etc.  Additionally, because each run of HttPerf consumes 5000 connections/ports, and for whatever reason we didn't seem to get more than 30,000 ports or so available at a time, the script waits three minutes for connections to bleed off once a more-than 20,000 connections are in use (most likely in TIME_WAIT state) for the server port under test. I know there's a way to fix this with server config, but figured 30,000 was decent enough for these tests.  However, it caused some JVM warm-up issues or GC pauses for RestExpress, as near as I can guess.  Note the spikes in the charts below.
 
 Results
 =======
-As illustrated above, HttPerf was run repeatedly, making 50,000 requests per test run.  The delta was the HttPerf --rate= parameter where the rate was incremented by 25 for each run.  The results are charted below.
+As illustrated above, HttPerf was run repeatedly, making 50,000 requests per test run.  The delta was the HttPerf --rate= parameter where the rate was incremented by 100 for each run.  The results are charted below.
 
 Conclusion
 ==========
-Are you a "big iron guy" looking for an excuse to continue using the container?  There you go!  Configure Tomcat to use the APR connector and your container is fast.  However, if you're looking for ease of scalability, more flexibility, simplicity, increased development speed, clarity of code, automatic marshaling, easier multi-node rolling deployments in an always-up environment, RestExpress is still in the mix performance-wise.  And it's still my choice--duh!
+Are you a "big iron guy" looking for an excuse to continue using the container?  There you go!  Configure Tomcat to use the APR connector and your container is fast.  However, if you're looking for ease of scalability, flexibility, simplicity (e.g. no container), increased development speed (for CRUD RESTful services), clarity of code, automatic marshaling (for JSON and XML from your domain objects/DTOs), easier multi-node rolling deployments in an always-up environment, RestExpress is still in the mix performance-wise.  And it's still my choice--duh!
 
-BTW, you Netty guys (and gals) may be able to help me tune RestExpress to be even "more faster."  Drop me a line.
+BTW, you Netty experts may be able to help me tune RestExpress to be even "more faster."  Drop me a line.
