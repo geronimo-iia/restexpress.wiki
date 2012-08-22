@@ -37,3 +37,9 @@ Note the values in the 'for' loop (2000 - 6000).  Since these machines are consi
 Results
 =======
 As illustrated above, HttPerf was run repeatedly, making 50,000 requests per test run.  The delta was the HttPerf --rate= parameter where the rate was incremented by 25 for each run.  The results are charted below.
+
+Conclusion
+==========
+Are you a "Big iron guy" looking for an excuse to continue using the container?  There you go!  Configure Tomcat to use the APR connector and your container is fast.  However, if you're looking for ease of scalability, more flexibility, simplicity, increased development speed, clarity of code, automatic marshaling, easier multi-node rolling deployments in an always-up environment, RestExpress is still in the mix performance-wise.  And it's still my choice--duh!
+
+BTW, you Netty guys (and gals) may be able to help me tune RestExpress to be even "more faster."  Drop me a line.
