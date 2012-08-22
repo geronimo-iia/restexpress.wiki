@@ -3,7 +3,7 @@ The question was raised regarding my previous benchmarks as to why the NIO HTTP 
 Server
 ======
 * 4-Proc Xeon E5620 2,40GHz, 24GB RAM
-* Tomcat 6.0.35
+* Tomcat 6.0.35, configured with the APR connector.  [Configuration directions here](http://tomcat.apache.org/tomcat-6.0-doc/apr.html).
 * Java jdk 1.6.0_33
 * RestExpress 0.8.0
 
