@@ -4,7 +4,7 @@ View RestExpress benchmark results [here](https://github.com/RestExpress/RestExp
 
 [RestExpress Benchmarks Round 2 vs. Tomcat](https://github.com/RestExpress/RestExpress/wiki/Benchmarks-Round-2)
 
-For Q&A please see the Google code forum for [RestExpress](https://groups.google.com/d/forum/restexpress).
+For a more interactive Q&A please see the [Google code forum for RestExpress](https://groups.google.com/d/forum/restexpress).
 
 <iframe id="forum_embed"
   src="javascript:void(0)"
