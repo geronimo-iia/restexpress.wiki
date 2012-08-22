@@ -2,14 +2,14 @@ The question was raised regarding the [previously-published benchmarks](https://
 
 Server
 ======
-* 4-Proc Xeon E5620 2,40GHz, 24GB RAM
+* 4-Proc Xeon E5620 2.40GHz, 24GB RAM
 * Tomcat 6.0.35, configured with the APR connector.  [Configuration directions here](http://tomcat.apache.org/tomcat-6.0-doc/apr.html).
 * Java jdk 1.6.0_33
 * RestExpress 0.8.0
 
 Client
 ======
-* 4-Proc Xeon E5620 2,40GHz, 24GB RAM
+* 4-Proc Xeon E5620 2.40GHz, 24GB RAM
 * HttPerf 0.9.0, again configured and compiled according to [these directions](http://gom-jabbar.org/articles/2009/02/04/httperf-and-file-descriptors).
 
 This script was used on the client to run HttPerf repeatably to generate the output files:
