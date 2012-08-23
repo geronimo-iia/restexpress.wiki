@@ -21,9 +21,9 @@ This script was used on the client to run HttPerf repeatably to generate the out
     cat /dev/null > $4
     ulimit -n 65535
     
-    for i in {5000..10000..100}
+    for i in {1000..10000..100}
     do
-    	httperf --timeout=5 --client=0/1 --server=$1 --port=$2 --uri=$3 --rate=$i --num-conns=5000 --num-calls=10 >> $4
+    	httperf --timeout=5 --client=0/1 --server=$1 --port=$2 --uri=$3 --rate=$i --num-conns=5000 --num-calls=100 >> $4
     
     	portCount=`netstat -tna | grep $2 | wc -l`
     	echo "Current Port Count:" $portCount
@@ -34,11 +34,22 @@ This script was used on the client to run HttPerf repeatably to generate the out
     	fi
     done
 
-Note the values in the 'for' loop (5000 - 10,000).  Since these machines are considerably beefier than the [previous test environment](https://github.com/RestExpress/RestExpress/wiki/Echo-Benchmark-Configuration), we had to generate considerably more load, since 40,0000 req/s didn't show any deterioration in performance, response times, etc.  Additionally, because each run of HttPerf consumes 5000 connections/ports, and for whatever reason we didn't seem to get more than 30,000 ports or so available at a time, the script waits three minutes for connections to bleed off once a more-than 20,000 connections are in use (most likely in TIME_WAIT state) for the server port under test. I know there's a way to fix this with server config, but figured 30,000 was decent enough for these tests.  However, it caused some JVM warm-up issues or GC pauses for RestExpress, as near as I can guess.  Note the spikes in the charts below.
+Note the values in the 'for' loop (1,000 - 10,000).  Since these machines are considerably beefier than the [previous test environment](https://github.com/RestExpress/RestExpress/wiki/Echo-Benchmark-Configuration), we had to generate considerably more load, since 40,0000 req/s didn't show any deterioration in performance, response times, etc.  Additionally, because each run of HttPerf consumes 5000 connections/ports, and for whatever reason we didn't seem to get more than 30,000 ports or so available at a time, the script waits three minutes for connections to bleed off once a more-than 20,000 connections are in use (most likely in TIME_WAIT state) for the server port under test. I know there's a way to fix this with server config, but figured 30,000 was decent enough for these tests.
+
+On an additional note, eCollege has done a significant amount of research on which JVM garbage collector to utilize for some of their high-availability Java applications.  And historically, the 'ant run' target uses most of those settings for the RestExpress benchmarks.  However, since we didn't take the time to determine appropriate memory settings for the server machine (as noted above, these machines had a LOT of memory) and make sure Tomcat had the same settings, the RestExpress benchmarks were executed with the default JVM settings as follows:
+
+    java -jar dist/echo-0.1.jar
+
+So you'll notice some interesting spiking going on--presumably from GC activity.
 
 Results
 =======
-As illustrated above, HttPerf was run repeatedly, making 50,000 requests per test run.  The delta was the HttPerf --rate= parameter where the rate was incremented by 100 for each run.  The results are charted below.
+As illustrated above, HttPerf was run repeatedly, making 500,000 requests per test run, forcing a fair amount of connection re-use.  The delta was the HttPerf --rate= parameter where the rate was incremented by 100 for each run.  The results are charted below.
+
+It is interesting to note, if only as a sidebar, that running top during test execution showed the RestExpress benchmark utilizing 9% of memory while Tomcat only used 1.5%.  However, Tomcat peaked the CPU reported by Top at 403%--350%, nominally (Top reports each processor as 100% so a 4-proc box can support 400%), while RestExpress hit approximately 5%.  At least anecdotally, that matches my mental model of the weight behind a container--and one of the main reasons RestExpress exists.  Netty, the underlying framework of RestExpress, uses MUCH less of the processor resources than a container.  Small proc, big memory...
+
+Okay.  Here are the charts...
+
 
 Conclusion
 ==========
