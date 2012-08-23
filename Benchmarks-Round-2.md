@@ -52,6 +52,8 @@ Okay.  Here are the charts...
 
 Conclusion
 ==========
+These tests relied heavily on connection reuse. And RestExpress is the clear winner there, handling significantly more load.  However, when connection reuse isn't a factor, Tomcat shows more equality to minor superiority in those cases.  Tomcat demands more processing horsepower for sure--I would LOVE to track processor resources during test execution and tie them back to the charts somehow, but we didn't take the time to do that--just anecdotal execution of 'top' during tests.
+
 Are you a "big iron guy" looking for an excuse to continue using the container?  There you go!  Configure Tomcat to use the APR connector and your container is fast.  However, if you're looking for ease of scalability, flexibility, simplicity (e.g. no container), increased development speed (for CRUD RESTful services), clarity of code, automatic marshaling (for JSON and XML from your domain objects/DTOs), easier multi-node rolling deployments in an always-up environment, RestExpress is still in the mix performance-wise.  And it's still my choice--duh!
 
 BTW, you Netty experts may be able to help me tune RestExpress to be even "more faster."  Drop me a line.
