@@ -69,7 +69,7 @@ First Conclusion
 ================
 After seeing these results, we decided that the APR connector is "so 2005" and decided to re-run these same tests with Tomcat configured with the NIO connector.
 
-The results are much better for Tomcat, however, it's interesting to note that we configured the NIO with 200 threads to get that much throughput and RestExpress is configured with 64, and given that it takes an hour to run the tests, I'm not concerned about RestExpress holding up...
+The results are much better for Tomcat, however, it's interesting to note that we configured the NIO with 200 threads to get that much throughput and RestExpress is configured with 64, and given that it takes an hour to run the tests, I'm not concerned about RestExpress holding up and decide to forgo further RestExpress optimization...
 
 ## Request Rate (req/s)
 The rate at which HTTP requests were issued to the server.
