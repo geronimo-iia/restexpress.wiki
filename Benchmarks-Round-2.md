@@ -46,10 +46,9 @@ Results
 =======
 As illustrated above, HttPerf was run repeatedly, making 500,000 requests per test run, forcing a fair amount of connection re-use.  The delta was the HttPerf --rate= parameter where the rate was incremented by 100 for each run.  The results are charted below.
 
-It is interesting to note, if only as a sidebar, that running top during test execution showed the RestExpress benchmark utilizing 9% of memory while Tomcat only used 1.5%.  However, Tomcat peaked the CPU reported by Top at 403%--350%, nominally (Top reports each processor as 100% so a 4-proc box can support 400%), while RestExpress hit approximately 5%.  At least anecdotally, that matches my mental model of the weight behind a container--and one of the main reasons RestExpress exists.  Netty, the underlying framework of RestExpress, uses MUCH less of the processor resources than a container.  Small proc, big memory...
+It is interesting to note, if only as a sidebar, that running 'top' on the server during test execution showed the RestExpress benchmark utilizing approximately 10% of memory while Tomcat only used 0.5% to 1.5%.  However, Tomcat peaked the CPU reported by Top at 400%--330%, nominally (Top reports each processor as 100% so a 4-proc box can support 400%), while RestExpress hit approximately 5%.  At least anecdotally, that matches my mental model of the weight behind a container--and one of the main reasons RestExpress exists.  Netty, the underlying framework of RestExpress, **uses MUCH less of the processor** than a container.  Small proc, big memory... provides a good RestExpress experience.
 
 Okay.  Here are the charts...
-
 
 Conclusion
 ==========
