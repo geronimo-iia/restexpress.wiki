@@ -1,6 +1,6 @@
 The question was raised regarding the [previously-published benchmarks](https://github.com/RestExpress/RestExpress/wiki/Echo-Benchmark-Results) as to why the NIO HTTP connector for Tomcat was used, suggesting that the APR connector is faster since it's native, compiled code. Fair enough--good job making me sweat, Tomcat experts! Now to setup a new test environment, this time on physical boxes (instead of virtuals like last time).
 
-BTW, a **special thanks to [Pearson eCollege](http://www.ecollege.com/)** for providing the hardware, time and support for these tests!
+BTW, a **special thanks to [Pearson eCollege](http://www.ecollege.com/)** for providing the hardware, time and support for these tests, and for supporting the RestExpress project--RestExpress is in production at eCollege for many of their high-usage, high-availability RESTful services.
 
 Server
 ======
