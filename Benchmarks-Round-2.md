@@ -4,10 +4,10 @@ BTW, a **special thanks to [Pearson eCollege](http://www.ecollege.com/)** for pr
 
 Server
 ======
-* 4-Proc Xeon E5620 2.40GHz, 24GB RAM
+* 4-Proc Xeon E5620 2.40GHz, 24GB RAM (4-core with 4 hyper-threads per core)
 * Tomcat 6.0.35, configured with the APR connector.  [Configuration directions here](http://tomcat.apache.org/tomcat-6.0-doc/apr.html).
 * Java jdk 1.6.0_33
-* RestExpress 0.8.0
+* RestExpress 0.8.0 (with 64 front-end NIO worker threads--4 per hyper-thread core) and no Executor (back-end) threads.
 
 Client
 ======
