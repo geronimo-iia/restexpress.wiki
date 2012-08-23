@@ -65,10 +65,20 @@ The number of connections per second issued by the test (and conversely, handled
 The average amount of network traffic (in kilobytes per second) during the test.
 <img src=https://s3.amazonaws.com/cdn.restexpress.com/img/benchmarks/20120823/network_io.png>
 
-Conclusion
-==========
+First Conclusion
+================
+After seeing these results, we decided that the APR connector is "so 2005" and decided to re-run these same tests with Tomcat configured with the NIO connector.
+
+The results are much better for Tomcat, however, it's interesting to note that we configured the NIO with 200 threads to get that much throughput and RestExpress is configured with 64, and given that it takes an hour to run the tests, I'm not concerned about RestExpress holding up...
+
+## Request Rate (req/s)
+The rate at which HTTP requests were issued to the server.
+<img src=https://s3.amazonaws.com/cdn.restexpress.com/img/benchmarks/20120823/request_rate_nio.png>
+
+Re-Conclusion
+=============
 These tests relied heavily on connection reuse. And RestExpress is the clear winner in requests per second given this configuration, handling significantly more load.  In the previous test runs, when connection reuse wasn't a factor (a lot of requests require a new connection), Tomcat shows more equality, but this use case is less important in the real world as clients should embrace connection reuse whenever possible.
 
-RestExpress proved its claim of performance during these straight-forward 'echo' tests, holding its own against the standards-based Tomcat. If you're looking for a lightweight framework with ease of scalability, flexibility, simplicity (e.g. no container), increased development speed (for CRUD RESTful services), clarity of code, automatic marshaling (for JSON and XML from your domain objects/DTOs), easier multi-node rolling deployments in an always-up environment, RestExpress is a definitely an option.  And it's still my choice--duh!
+RestExpress proved its claim of performance during these straight-forward 'echo' tests, holding its own against the standards-based Tomcat with either the APR or NIO connector. If you're looking for a lightweight framework with ease of scalability, flexibility, simplicity (e.g. no container), increased development speed (for CRUD RESTful services), clarity of code, automatic marshaling (for JSON and XML from your domain objects/DTOs), easier multi-node rolling deployments in an always-up environment, RestExpress is a definitely an option.  And it's still my choice--duh!
 
 BTW, you Netty experts may be able to help me tune RestExpress to be even "more faster."  Drop me a line.
