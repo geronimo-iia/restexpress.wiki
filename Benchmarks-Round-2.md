@@ -44,9 +44,9 @@ So you'll notice some interesting spiking going on--presumably from GC activity.
 
 Results
 =======
-As illustrated above, HttPerf was run repeatedly, making 500,000 requests per test run, forcing a fair amount of connection re-use.  The delta was the HttPerf --rate= parameter where the rate was incremented by 100 for each run.  The results are charted below.
+As mentioned above, HttPerf was run repeatedly, making 500,000 requests per test run, forcing a fair amount of connection re-use.  The delta was the HttPerf --rate= parameter where the rate was incremented by 100 for each run.  The results are charted below.
 
-It is interesting to note, if only as a sidebar, that running 'top' on the server during test execution showed the RestExpress benchmark utilizing approximately 10% of memory while Tomcat only used 0.5% to 1.5%.  However, Tomcat peaked the CPU reported by Top at 400%--330%, nominally (Top reports each processor as 100% so a 4-proc box can support 400%), while RestExpress hit approximately 5%.  At least anecdotally, that matches my mental model of the weight behind a container--and one of the main reasons RestExpress exists.  Netty, the underlying framework of RestExpress, **uses MUCH less of the processor** than a container.  Small proc, big memory... provides a good RestExpress experience.
+It is interesting to note, if only as an anecdotal sidebar, that running 'top' on the server during test execution showed the RestExpress benchmark utilizing approximately 8-10% of memory while Tomcat only used 0.5% to 1.5%.  Tomcat peaked the CPU reported by Top at 400%--330%, nominally, while RestExpress hit a high of approximately 1200%.  At least anecdotally, that matches my mental model of the agility behind RestExpress--and one of the main reasons RestExpress exists.  I'm sure there's a way to configure Tomcat to get better utilization though--more threads, perhaps?
 
 Okay.  Here are the charts...
 ## Request Rate (req/s)
@@ -67,8 +67,8 @@ The average amount of network traffic (in kilobytes per second) during the test.
 
 Conclusion
 ==========
-These tests relied heavily on connection reuse. And RestExpress is the clear winner there, handling significantly more load (with less processor power, even if anecdotal).  In the previous test runs, when connection reuse wasn't a factor (a lot of requests require a new connection), Tomcat certainly shows more equality, but this use case is much less important in the real world as clients should embrace connection reuse whenever possible.  Tomcat demands more processing horsepower for sure--I would LOVE to track processor resources during test execution and tie them back to the charts somehow, but we didn't take the time to do that--just anecdotal execution of 'top' during tests.
+These tests relied heavily on connection reuse. And RestExpress is the clear winner in requests per second given this configuration, handling significantly more load.  In the previous test runs, when connection reuse wasn't a factor (a lot of requests require a new connection), Tomcat shows more equality, but this use case is less important in the real world as clients should embrace connection reuse whenever possible.
 
-RestExpress proved its "lightweight" claim and performance ability during these tests. If you're looking for a lightweight framework with ease of scalability, flexibility, simplicity (e.g. no container), increased development speed (for CRUD RESTful services), clarity of code, automatic marshaling (for JSON and XML from your domain objects/DTOs), easier multi-node rolling deployments in an always-up environment, RestExpress is a definitely an option.  And it's still my choice--duh!
+RestExpress proved its claim of performance during these straight-forward 'echo' tests, holding its own against the standards-based Tomcat. If you're looking for a lightweight framework with ease of scalability, flexibility, simplicity (e.g. no container), increased development speed (for CRUD RESTful services), clarity of code, automatic marshaling (for JSON and XML from your domain objects/DTOs), easier multi-node rolling deployments in an always-up environment, RestExpress is a definitely an option.  And it's still my choice--duh!
 
 BTW, you Netty experts may be able to help me tune RestExpress to be even "more faster."  Drop me a line.
