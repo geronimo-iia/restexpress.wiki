@@ -49,6 +49,21 @@ As illustrated above, HttPerf was run repeatedly, making 500,000 requests per te
 It is interesting to note, if only as a sidebar, that running 'top' on the server during test execution showed the RestExpress benchmark utilizing approximately 10% of memory while Tomcat only used 0.5% to 1.5%.  However, Tomcat peaked the CPU reported by Top at 400%--330%, nominally (Top reports each processor as 100% so a 4-proc box can support 400%), while RestExpress hit approximately 5%.  At least anecdotally, that matches my mental model of the weight behind a container--and one of the main reasons RestExpress exists.  Netty, the underlying framework of RestExpress, **uses MUCH less of the processor** than a container.  Small proc, big memory... provides a good RestExpress experience.
 
 Okay.  Here are the charts...
+## Request Rate (req/s)
+The rate at which HTTP requests were issued to the server.
+<img src=https://s3.amazonaws.com/cdn.restexpress.com/img/benchmarks/20120823/request_rate.png>
+## Connection Time (ms)
+The average time it took to establish a TCP connection.
+<img src=https://s3.amazonaws.com/cdn.restexpress.com/img/benchmarks/20120823/connection_time.png>
+## Reply Time (ms)
+How long (in milliseconds) it took for the server to respond to the request.
+<img src=https://s3.amazonaws.com/cdn.restexpress.com/img/benchmarks/20120823/reply_time.png>
+## Connection Rate (conn/s)
+The number of connections per second issued by the test (and conversely, handled by the server).
+<img src=https://s3.amazonaws.com/cdn.restexpress.com/img/benchmarks/20120823/connection_rate.png>
+## Network I/O (KB/s)
+The average amount of network traffic (in kilobytes per second) during the test.
+<img src=https://s3.amazonaws.com/cdn.restexpress.com/img/benchmarks/20120823/network_io.png>
 
 Conclusion
 ==========
