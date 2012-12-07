@@ -1,3 +1,16 @@
+RESTExpress is a very efficient, small "micro-framework" to library to create very performant, scalable RESTful services in Java.  Written using the fabulous [Netty](http://netty.io) framework from Trustin Lee, RESTExpress uses non-blocking I/O to service requests while leveraging Executors to service back-end (possibly blocking) operations.
+
+Other Components
+----------------
+Because RESTExpress is designed to be small and lightweight, there are other pieces to the system of micro-frameworks.  They are as follows:
+* RestExpress-Scaffold - This is a full-on kickstart application that supports full CRUD (create, read, update, and delete) operations using MongoDB as the persistence store.
+* AtomExpress - A simple domain-model library for creation of Atom, RSS and Activity Streams.
+* HyperExpress - A library supporting the creation of Link objects for Hypermedia linking.
+* PluginExpress - A library/registry of plugins for RESTExpress.
+* RepoExpress - This tiny, flexible micro-framework is a stand-alone Repository (see Eric Evans Domain-Driven Design book).  It has choosable implementations for MongoDB, Redis, Voldemort and Cassandra (coming soon).  This library can be used outside of RESTExpress since it has no RESTExpress dependencies.
+* RESTExpress-Common - A little library of interfaces common across some of the RESTExpress sub-projects.  Especially, RESTExpress and RepoExpress.
+* Syntaxe - The domain validation micro-framework.  Supports annotations-based validations as well as custom logic for both syntactic and semantic validations.  Can be easily used outside of RESTExpress.
+
 [Frequently-Asked Questions](https://github.com/RestExpress/RestExpress/wiki/Frequently-Asked-Questions)
 
 View RestExpress benchmark results [here](https://github.com/RestExpress/RestExpress/wiki/Benchmarks).
