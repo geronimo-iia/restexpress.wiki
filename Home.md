@@ -3,7 +3,7 @@ RESTExpress is a very efficient, small "micro-framework" to library to create ve
 Other Components
 ----------------
 Because RESTExpress is designed to be small and lightweight, there are other pieces to the system of micro-frameworks.  They are as follows:
-* RestExpress-Scaffold - This is a full-on kickstart application that supports full CRUD (create, read, update, and delete) operations using MongoDB as the persistence store.
+* [RestExpress-Scaffold](https://github.com/RestExpress/RestExpress-Scaffold) - This is a full-on kickstart application that supports full CRUD (create, read, update, and delete) operations using MongoDB as the persistence store.
 * AtomExpress - A simple domain-model library for creation of Atom, RSS and Activity Streams.
 * HyperExpress - A library supporting the creation of Link objects for Hypermedia linking.
 * PluginExpress - A library/registry of plugins for RESTExpress.
