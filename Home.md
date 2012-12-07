@@ -4,12 +4,14 @@ Other Components
 ----------------
 Because RESTExpress is designed to be small and lightweight, there are other pieces to the system of micro-frameworks.  They are as follows:
 * [RestExpress-Scaffold](https://github.com/RestExpress/RestExpress-Scaffold) - This is a full-on kickstart application that supports full CRUD (create, read, update, and delete) operations using MongoDB as the persistence store.
-* AtomExpress - A simple domain-model library for creation of Atom, RSS and Activity Streams.
-* HyperExpress - A library supporting the creation of Link objects for Hypermedia linking.
-* PluginExpress - A library/registry of plugins for RESTExpress.
-* RepoExpress - This tiny, flexible micro-framework is a stand-alone Repository (see Eric Evans Domain-Driven Design book).  It has choosable implementations for MongoDB, Redis, Voldemort and Cassandra (coming soon).  This library can be used outside of RESTExpress since it has no RESTExpress dependencies.
-* RESTExpress-Common - A little library of interfaces common across some of the RESTExpress sub-projects.  Especially, RESTExpress and RepoExpress.
-* Syntaxe - The domain validation micro-framework.  Supports annotations-based validations as well as custom logic for both syntactic and semantic validations.  Can be easily used outside of RESTExpress.
+* [AtomExpress](https://github.com/RestExpress/AtomExpress) - A simple domain-model library for creation of Atom, RSS and Activity Streams.
+* [HyperExpress](https://github.com/RestExpress/HyperExpress) - A library supporting the creation of Link objects for Hypermedia linking.
+* [PluginExpress](https://github.com/RestExpress/PluginExpress) - A library/registry of plugins for RESTExpress.
+* [RepoExpress](https://github.com/RestExpress/RepoExpress) - This small, flexible micro-framework is a stand-alone Repository (see Eric Evans Domain-Driven Design book).  It has choosable implementations for MongoDB, Redis, Voldemort and Cassandra (coming soon).  This library can be used outside of RESTExpress since it has no RESTExpress dependencies.
+* [RESTExpress-Common](https://github.com/RestExpress/RestExpress-Common) - A little library of interfaces common across some of the RESTExpress sub-projects.  Especially, RESTExpress and RepoExpress.
+* [Syntaxe](https://github.com/RestExpress/Syntaxe) - The domain validation micro-framework.  Supports annotations-based validations as well as custom logic for both syntactic and semantic validations.  Can be easily used outside of RESTExpress.
+* [HTMLExpress](https://github.com/RestExpress/HtmlExpress) - A templating engine for RESTExpress using FreeMarker. Under construction.
+* [OAuthExpress](https://github.com/RestExpress/OAuthExpress) - A basic OAuth client for RESTExpress services supporting login using OAuth2 providers. Under construction.
 
 [Frequently-Asked Questions](https://github.com/RestExpress/RestExpress/wiki/Frequently-Asked-Questions)
 
