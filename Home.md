@@ -1,7 +1,7 @@
 RESTExpress is a very efficient, small "micro-framework" to library to create very performant, scalable RESTful services in Java.  Written using the fabulous [Netty](http://netty.io) framework from Trustin Lee, RESTExpress uses non-blocking I/O to service requests while leveraging Executors to service back-end (possibly blocking) operations.
 
-![Request/Response Life-Cycle](https://s3.amazonaws.com/cdn.restexpress.com/img/lifecycle/RestExpressRequestResponseLifeCycle.png)
-or [Download the PDF version](https://s3.amazonaws.com/cdn.restexpress.com/img/lifecycle/RestExpressRequestResponseLifeCycle.pdf)
+![Request/Response Life-Cycle](https://raw.github.com/RestExpress/RestExpress/master/docs/RestExpressRequestResponseLifeCycle.png)
+or [Download the PDF version](https://raw.github.com/RestExpress/RestExpress/master/docs/RestExpressRequestResponseLifeCycle.pdf)
 
 Other Useful Components
 -----------------------
