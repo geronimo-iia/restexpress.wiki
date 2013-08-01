@@ -5,8 +5,6 @@ Read more about the RestExpress:
 * [Thread Pool and I/O Flow](https://github.com/RestExpress/RestExpress/wiki/Thread-Pool-and-I-O-Flow)
 * [Framework Components]()
 
-![RestExpress Framework Components](https://github.com/RestExpress/RestExpress/raw/master/docs/RestExpressFrameworkComponents.png)
-
 Other Useful Components
 -----------------------
 Because RESTExpress is designed to be small and lightweight, there are other pieces to the system of micro-frameworks.  They are as follows:
