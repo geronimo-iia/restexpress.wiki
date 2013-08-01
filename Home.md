@@ -3,6 +3,8 @@ RESTExpress is a very efficient, small "micro-framework" to library to create ve
 ![Request/Response Life-Cycle](https://raw.github.com/RestExpress/RestExpress/master/docs/RestExpressRequestResponseLifeCycle.png)
 or [Download the PDF version](https://raw.github.com/RestExpress/RestExpress/master/docs/RestExpressRequestResponseLifeCycle.pdf)
 
+![Thread Pool I/O Flow](https://github.com/RestExpress/RestExpress/raw/master/docs/IOFlow.png)
+
 Other Useful Components
 -----------------------
 Because RESTExpress is designed to be small and lightweight, there are other pieces to the system of micro-frameworks.  They are as follows:
