@@ -5,8 +5,6 @@ Read more about the RestExpress:
 * [Thread Pool and I/O Flow]()
 * [Framework Components]()
 
-![Thread Pool I/O Flow](https://github.com/RestExpress/RestExpress/raw/master/docs/IOFlow.png)
-
 ![RestExpress Framework Components](https://github.com/RestExpress/RestExpress/raw/master/docs/RestExpressFrameworkComponents.png)
 
 Other Useful Components
