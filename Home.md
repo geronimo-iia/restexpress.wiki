@@ -5,6 +5,8 @@ or [Download the PDF version](https://raw.github.com/RestExpress/RestExpress/mas
 
 ![Thread Pool I/O Flow](https://github.com/RestExpress/RestExpress/raw/master/docs/IOFlow.png)
 
+![RestExpress Framework Components](https://github.com/RestExpress/RestExpress/raw/master/docs/RestExpressFrameworkComponents.png)
+
 Other Useful Components
 -----------------------
 Because RESTExpress is designed to be small and lightweight, there are other pieces to the system of micro-frameworks.  They are as follows:
