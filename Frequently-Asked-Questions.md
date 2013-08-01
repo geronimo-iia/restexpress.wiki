@@ -8,7 +8,7 @@
 
 **Q. Why doesn't RestExpress support multi-part file uploads?**
 
-**A.** RestExpress is built on Netty, which at present doesn't auto-magically support muli-part uploads in its HTTP codec.  However, RestExpress users have had success with creating a controller that processes the request body (via request.getBody()) ChannelBuffer and parses the results as a multi-part upload.
+**A.** RestExpress is built on Netty 3.6.x, which at present doesn't auto-magically support multi-part uploads in its HTTP codec.  However, RestExpress users have had success with creating a controller that processes the request body (via request.getBody()) ChannelBuffer and parses the results as a multi-part upload.
 
 **Q. Does RestExpress support performing asynchronous handling of controller logic?**
 
