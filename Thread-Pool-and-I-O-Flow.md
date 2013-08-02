@@ -7,6 +7,11 @@ How many MongoDB connections do you have configured for your app?  That's the co
 
 My own opinion is, that the MongoDB connection pools should be large-ish depending on the size of the service suite server boxes (say 1000 per back-end MongoDB server).  That would put the executor thread pools for the service suite to 3000 or so (assuming three MongoDB servers, as above).
 
+```Java
+    RestExpress server = new RestExpress();
+    server. setExecutorThreadCount(3000);  // Turn off the back-end thread pool.
+```
+
 ###What should be the executor thread count for a service which does not use Mongo?
 
 It depends... :-)  Does it do blocking operations?  Is it its own service suite (in its own JVM)?
@@ -19,9 +24,14 @@ We just need to make the executor thread pools big until we know when we get a d
 
 ###What if my controller methods don't block?
 
-Here you have some options.  Netty, which RestExpress uses as it's under-the-covers server, uses non-blocking I/O to read and write from the network connections (clients).  Therefore, in the case where your controllers perform fast-running, non-blocking operations, you could choose to configure the service suite without an executor thread pool at all.  In other words, run everything in the front-end I/O worker threads without incurring the overhead of handing off data from the front-end pool to the back-end pool.
+Here you have some options.  Netty, which RestExpress uses as it's under-the-covers server, uses non-blocking I/O to read and write from the network connections (clients).  Therefore, in the case where your controllers perform fast-running, non-blocking operations, you could choose to configure the service suite without an executor thread pool at all.  In other words, run everything in the front-end I/O worker threads without incurring the overhead of handing off data from the front-end pool to the back-end pool.  Remember, however, that logic that runs in the controller is consuming that thread for however long it takes.
 
-For this use case, tuning is a bit more abstract, as there is not a lot of correlation between increasing threads and increasing throughput.  So your mileage may vary, but two-threads per processor core is a good starting point.  Setting the executor thread count to zero (0) will deconfigure the back-end thread-pool altogether.
+For the non-blocking use case, tuning is a bit more abstract, as there is not a lot of correlation between increasing thread count and increasing throughput.  Your mileage may vary, but two-threads per processor core is a good starting point.  Setting the executor thread count to zero (0) will deconfigure the back-end thread-pool altogether.
+
+```Java
+    RestExpress server = new RestExpress();
+    server. setExecutorThreadCount(0);  // Turn off the back-end thread pool.
+```
 
 ###Effects of Memory on Performance
 
