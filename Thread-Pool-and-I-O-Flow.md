@@ -9,7 +9,7 @@ My own opinion is, that the MongoDB connection pools should be large-ish dependi
 
 ```Java
     RestExpress server = new RestExpress();
-    server. setExecutorThreadCount(3000);  // Turn off the back-end thread pool.
+    server. setExecutorThreadCount(3000);  // Setting a large number for the back-end thread pool.
 ```
 
 ###What should be the executor thread count for a service which does not use Mongo?
