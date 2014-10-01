@@ -1,5 +1,7 @@
 Here are some results of benchmarks on RestExpress...
 
+**Update:** [Additional benchmarks](https://github.com/geronimo-iia/RestExpress/wiki/Benchmarks-Round-2) comparing Tomcat configured with the APR connector vs. RestExpress 0.8.0 are [published here](https://github.com/geronimo-iia/RestExpress/wiki/Benchmarks-Round-2).
+
 # Echo Benchmark
 This simple benchmark compares the RestExpress Echo example application against echo implementations in three other environments.  This benchmark compares RestExpress (0.8.0) to NodeJS (0.6.19), Tomcat (version 7.0.28), Vert.x (version 1.1.0 final).  The client utilized a custom tuned version of HttPerf per the directions at: http://gom-jabbar.org/articles/2009/02/04/httperf-and-file-descriptors
 
@@ -171,7 +173,6 @@ Server code:
 
 
 # Echo Benchmark Results
-**Update:** [Additional benchmarks](https://github.com/geronimo-iia/RestExpress/wiki/Benchmarks-Round-2) comparing Tomcat configured with the APR connector vs. RestExpress 0.8.0 are [published here](https://github.com/geronimo-iia/RestExpress/wiki/Benchmarks-Round-2).
 
 Below are some charts comparing results of the four environments.  The numbers were acquired by using **HttPerf** over various settings of the --rate= parameter, with settings ranging from 100 to 2,000.
 
