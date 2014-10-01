@@ -13,6 +13,18 @@ Born to be simple, only three things are required to wire up a service:
    implementation.
 
 
+RestExpress is based on those framework:
+* Netty
+* Guava
+* Jackson Json and Xml
+* Joda
+* SLF4j
+* Mvel
+
+And, with optional Plugins:
+* Xstream
+* Gson
+
 See also few presentation:
 * [TechStack_Bootcamp_2013.pdf](https://github.com/geronimo-iia/RestExpress/tree/master/docs/presentations/TechStack_Bootcamp_2013.pdf)
 * [TechSummit_2012_Instant_REST_Services.pdf](https://github.com/geronimo-iia/RestExpress/tree/master/docs/presentations/TechSummit_2012_Instant_REST_Services.pdf)
