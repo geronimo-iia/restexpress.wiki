@@ -14,8 +14,8 @@ Born to be simple, only three things are required to wire up a service:
 
 
 See also few presentation:
-* [TechStack_Bootcamp_2013.pdf](docs/presentations/TechStack_Bootcamp_2013.pdf)
-* [TechSummit_2012_Instant_REST_Services.pdf](docs/presentations/TechSummit_2012_Instant_REST_Services.pdf)
+* [TechStack_Bootcamp_2013.pdf](https://github.com/geronimo-iia/RestExpress/tree/master/docs/presentations/TechStack_Bootcamp_2013.pdf)
+* [TechSummit_2012_Instant_REST_Services.pdf](https://github.com/geronimo-iia/RestExpress/tree/master/docs/presentations/TechSummit_2012_Instant_REST_Services.pdf)
 
 
 Read more about the RestExpress:
