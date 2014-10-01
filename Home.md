@@ -35,8 +35,7 @@ Read more about the RestExpress:
 * [Request/Response Life-Cycle](https://github.com/geronimo-iia/RestExpress/wiki/Request-Response-Life-Cycle)
 * [Thread Pool and I/O Flow](https://github.com/geronimo-iia/RestExpress/wiki/Thread-Pool-and-I-O-Flow)
 * [Frequently-Asked Questions](https://github.com/geronimo-iia/RestExpress/wiki/Frequently-Asked-Questions)
-
-View RestExpress [benchmark results](https://github.com/geronimo-iia/RestExpress/wiki/Benchmarks).
+* View RestExpress [benchmark results](https://github.com/geronimo-iia/RestExpress/wiki/Benchmarks).
 
 For a more interactive Q&A please see the [Google code forum for RestExpress](https://groups.google.com/d/forum/restexpress).
 
