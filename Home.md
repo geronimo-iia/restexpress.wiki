@@ -27,8 +27,8 @@ And, with optional Plugins:
 * Gson
 
 See also few presentation:
-* [TechStack_Bootcamp_2013.pdf](https://github.com/geronimo-iia/RestExpress/tree/master/docs/presentations/TechStack_Bootcamp_2013.pdf)
-* [TechSummit_2012_Instant_REST_Services.pdf](https://github.com/geronimo-iia/RestExpress/tree/master/docs/presentations/TechSummit_2012_Instant_REST_Services.pdf)
+* [TechStack_Bootcamp_2013.pdf](https://raw.github.com/geronimo-iia/RestExpress/master/docs/presentations/TechStack_Bootcamp_2013.pdf)
+* [TechSummit_2012_Instant_REST_Services.pdf](https://raw.github.com/geronimo-iia/RestExpress/master/docs/presentations/TechSummit_2012_Instant_REST_Services.pdf)
 
 
 Read more about the RestExpress:
