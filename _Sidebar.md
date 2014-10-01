@@ -4,7 +4,7 @@
   * [Processor](https://github.com/geronimo-iia/RestExpress/wiki/Processor)
   * [Response](https://github.com/geronimo-iia/RestExpress/wiki/RestExpress-Response)
   * [Date Format](https://github.com/geronimo-iia/RestExpress/wiki/Date-Format-Support)
-  * Plugins
+  * [Plugins](https://github.com/geronimo-iia/RestExpress/wiki/Plugins)
 * [Build](https://github.com/geronimo-iia/RestExpress/wiki/Build)
 * [Change Log / Release Notes](https://github.com/geronimo-iia/RestExpress/wiki/Change-History-Release-Notes)
 * [FAQ](https://github.com/geronimo-iia/RestExpress/wiki/Frequently-Asked-Questions)
