@@ -1,4 +1,4 @@
-![Thread Pool I/O Flow](https://github.com/RestExpress/RestExpress/raw/master/docs/IOFlow.png)
+![Thread Pool I/O Flow](https://github.com/geronimo-iia/RestExpress/raw/master/docs/IOFlow.png)
 
 ## Tuning a RestExpress Service
 As the diagram above shows, there are two thread pools in RestExpress. The front-end thread pool, which handles input and output from/to the HTTP connection stream, should be roughly 2x the number of cores, assuming a hyper-threading architecture.  The back-end or executor thread pool, is designed to handle back-end blocking operations in the controllers.  Operations such as reading and writing from a database (like MongoDB) are often blocking operations.  The executor thread pool allocates new threads as needed up to the limit you specify and should be roughly the size of your database connection pool.  That means if you have 3 MongoDB servers (one master and two slaves) and your driver configured to have 500 connections per server, you should have approximately a 1500+ executor thread-pool size.
