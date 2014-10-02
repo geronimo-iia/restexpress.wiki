@@ -52,3 +52,8 @@ For a more interactive Q&A please see the [Google code forum for RestExpress](ht
      + '&showsearch=true&showpopout=true&showtabs=false'
      + '&parenturl=' + encodeURIComponent(window.location.href);
 </script>
+
+
+This project is a fork of https://github.com/RestExpress/RestExpress. 
+Actually it's just for my personnal testing.
+
