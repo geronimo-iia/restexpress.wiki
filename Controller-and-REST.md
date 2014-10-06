@@ -1,4 +1,3 @@
-
 * HTTP Methods, if not changed in the fluent (DSL) interface, map to the following:
 	* GET --> read(Request, Response)
 	* PUT --> update(Request, Response)
@@ -61,3 +60,6 @@ If a controller instance is mapped with "/", we have:
 * PUT, http://localhost:8000/ --> update, return the request body 
 * POST, http://localhost:8000/ --> create, return an HTTP 204
 * DELETE, http://localhost:8000/ --> delete, if echo parameter is present in query string, return it
+
+If default mapping is used, if your controller did not implements a method, you will be warn by logger.
+But, in case of a specific mapping, a Configuration Exception will be raised for each defined method.
