@@ -7,7 +7,7 @@
   * [Plugins](https://github.com/geronimo-iia/RestExpress/wiki/Plugins)
 * [Build](https://github.com/geronimo-iia/RestExpress/wiki/Build)
 * [Next Evolution](https://github.com/geronimo-iia/RestExpress/wiki/Next-Evolution)
-* [Change Log / Release Notes](https://github.com/geronimo-iia/RestExpress/wiki/Change-History-Release-Notes)
+* [Change Log / Release Notes](https://github.com/geronimo-iia/RestExpress/wiki/Change-Log---Release-Notes)
 * [FAQ](https://github.com/geronimo-iia/RestExpress/wiki/Frequently-Asked-Questions)
 * Benchmarks:
   * [Round 1](https://github.com/geronimo-iia/RestExpress/wiki/Benchmarks)
