@@ -1,7 +1,8 @@
 Current Developement Version 0.10.4
 ------------------------------------
 
-* Update on method mapping controller: in case of default mappinf, if a method is not present, log a warning rather than raising an exception.
+* A controler method can simply return a File instance, and the show go one. 
+* Update on method mapping controller: in case of default mapping, if a method is not present, log a warning rather than raising an exception.
 * Add yaml configuration support
 * create restexpress-XXX module
 * move default serialization tool in restexpress-common
