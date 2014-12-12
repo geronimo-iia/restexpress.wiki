@@ -45,7 +45,9 @@ Current Developement Version 0.10.4
 * add Slf4jAccessLogMessageObserver to build an access log using SLF4j
 * change default wrapper to ErrorResult
 * add Joda and Guava module for Jackson
-
+* add Plugin Manager, and remove register process from plugin
+* extract RestExpress Interface and Life cycle
+* channel group is not static. We cab have multiple RestExpress Instance on a single JVM, and shutdown one of them.
 
 Release 0.10.3 - 27 May 2014
 ---------------------------
