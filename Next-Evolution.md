@@ -1,7 +1,7 @@
 In pipe, what we have ?
 
-* Separate ResponseWrapper from serialization process.
+* Plugin "Command" pattern
+* Plugin "Content"
 * Plugin "monitoring" about server settings, loaded plugins
-* add Annotation support JSR 311
-
+* Add Annotation support JSR 311
   
