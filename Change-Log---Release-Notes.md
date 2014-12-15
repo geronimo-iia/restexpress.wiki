@@ -3,13 +3,13 @@ Current Developement Version
 
 * Refactor RestExpress class into:
   * RestExpressService: main server class
-  -- RestExpress: interface to configure all server settings
-  -- RestExpressLifeCycle: interface which deal with bind(), shutdown() ...
-  -- PluginService and PluginManager: manage plugin registry
+  * RestExpress: interface to configure all server settings
+  * RestExpressLifeCycle: interface which deal with bind(), shutdown() ...
+  * PluginService and PluginManager: manage plugin registry
 * Fix initialization lifecycle of server and plugin
 * Refactor Plugin interface:
-  -- remove register method (this is the responsability of PluginManager to do it)
-  -- add initialize()/bind()/destroy() methods 
+  * remove register method (this is the responsability of PluginManager to do it)
+  * add initialize()/bind()/destroy() methods 
 * A controler method can simply return a File instance, and the show go one. 
 * Extract default content type in finally processor
 * Extract File header management in post processor
