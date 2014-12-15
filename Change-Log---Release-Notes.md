@@ -2,7 +2,7 @@ Current Developement Version
 ----------------------------
 
 * Refactor RestExpress class into:
-  -- RestExpressService: main server class
+** RestExpressService: main server class
   -- RestExpress: interface to configure all server settings
   -- RestExpressLifeCycle: interface which deal with bind(), shutdown() ...
   -- PluginService and PluginManager: manage plugin registry
