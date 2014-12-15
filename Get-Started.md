@@ -12,6 +12,7 @@ On HTTP GET:
 * read method will be called by default
 * this method read query string paramater "echo" and send this value in response body
 
+Read [Controller and Rest](https://github.com/geronimo-iia/RestExpress/wiki/Controller-and-REST) for more information.
 
 ``` java
 	public class EchoController {
