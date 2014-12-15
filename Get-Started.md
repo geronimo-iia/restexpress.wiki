@@ -14,11 +14,8 @@ On HTTP GET:
  
 
     public class EchoController {
-    	private static final String ECHO_HEADER = "echo";
-    
-    
     	public String read(Request request, Response response) {
-    		String echo = request.getHeader(ECHO_HEADER);
+    		String echo = request.getHeader("echo");
     		if (echo == null) {
     			return "Please set query-string parameter 'echo' (e.g. ?echo=value)";
     		}
