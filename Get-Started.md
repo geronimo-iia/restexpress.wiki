@@ -12,9 +12,12 @@ On HTTP GET:
 * read method will be called by default
 * this method read query string paramater "echo" and send this value in response body
 
+
 	public class EchoController {
+		private static final String ECHO_HEADER = "echo";
+
 		public String read(Request request, Response response) {
-			String echo = request.getHeader("echo");
+			String echo = request.getHeader(ECHO_HEADER);
 			if (echo == null) {
 				return "Please set query-string parameter 'echo' (e.g. ?echo=value)";
 			}
