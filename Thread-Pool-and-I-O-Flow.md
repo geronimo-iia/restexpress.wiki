@@ -8,8 +8,8 @@ How many MongoDB connections do you have configured for your app?  That's the co
 My own opinion is, that the MongoDB connection pools should be large-ish depending on the size of the service suite server boxes (say 1000 per back-end MongoDB server).  That would put the executor thread pools for the service suite to 3000 or so (assuming three MongoDB servers, as above).
 
 ```Java
-    RestExpress server = new RestExpress();
-    server. setExecutorThreadCount(3000);  // Setting a large number for the back-end thread pool.
+    RestExpressService server = RestExpressService.newBuilder();
+    server.settings.serverSettings().setExecutorThreadPoolSize(3000);  // Setting a large number for the back-end thread pool.
 ```
 
 ###What should be the executor thread count for a service which does not use Mongo?
@@ -29,8 +29,8 @@ Here you have some options.  Netty, which RestExpress uses as it's under-the-cov
 For the non-blocking use case, tuning is a bit more abstract, as there is not a lot of correlation between increasing thread count and increasing throughput.  Your mileage may vary, but two-threads per processor core is a good starting point.  Setting the executor thread count to zero (0) will deconfigure the back-end thread-pool altogether.
 
 ```Java
-    RestExpress server = new RestExpress();
-    server. setExecutorThreadCount(0);  // Turn off the back-end thread pool.
+    RestExpressService server = RestExpressService.newBuilder();
+    server.settings.serverSettings().setExecutorThreadPoolSize(0);  // Turn off the back-end thread pool.
 ```
 
 ###Effects of Memory on Performance
