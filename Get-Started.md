@@ -15,7 +15,6 @@ On HTTP GET:
 
 	public class EchoController {
 		private static final String ECHO_HEADER = "echo";
-
 		public String read(Request request, Response response) {
 			String echo = request.getHeader(ECHO_HEADER);
 			if (echo == null) {
@@ -23,7 +22,6 @@ On HTTP GET:
 			}
 			return echo;
 		}
-
 	}
 
 
