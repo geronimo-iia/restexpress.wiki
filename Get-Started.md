@@ -15,16 +15,16 @@ On HTTP GET:
 Read [Controller and Rest](https://github.com/geronimo-iia/RestExpress/wiki/Controller-and-REST) for more information.
 
 ``` java
-	public class EchoController {
-		private static final String ECHO_HEADER = "echo";
-		public String read(Request request, Response response) {
-			String echo = request.getHeader(ECHO_HEADER);
-			if (echo == null) {
-				return "Please set query-string parameter 'echo' (e.g. ?echo=value)";
-			}
-			return echo;
+public class EchoController {
+	private static final String ECHO_HEADER = "echo";
+	public String read(Request request, Response response) {
+		String echo = request.getHeader(ECHO_HEADER);
+		if (echo == null) {
+			return "Please set query-string parameter 'echo' (e.g. ?echo=value)";
 		}
+		return echo;
 	}
+}
 ```
 
 
@@ -34,25 +34,25 @@ In order to declare route on our controller, we can write a little plugin or dir
 But, with this way, extention is more simple.
 
 ``` java
-    public class EchoPlugin extends AbstractPlugin {
-    
-    	private EchoController controller;
-    
-    	public EchoPlugin() {
-    		super();
-    	}
-    
-    	@Override
-    	public void initialize(RestExpress server) {
-    		controller = new EchoController();
-    		server.uri("/", controller).name("echo.routes");
-    	}
-    
-    	@Override
-    	public void destroy(RestExpress server) {
-    		controller = null;
-    	}
-    }
+public class EchoPlugin extends AbstractPlugin {
+
+	private EchoController controller;
+
+	public EchoPlugin() {
+		super();
+	}
+
+	@Override
+	public void initialize(RestExpress server) {
+		controller = new EchoController();
+		server.uri("/", controller).name("echo.routes");
+	}
+
+	@Override
+	public void destroy(RestExpress server) {
+		controller = null;
+	}
+}
 ```
 
 
@@ -73,38 +73,38 @@ Firt we have to declare an entry point. RestExpressEntryPoint are dynamically lo
 This entry point register our plugin EchoPlugin, and add two message observer (one for error, and another one to see http access):
 
 ``` java
-    public class EchoEntryPoint implements RestExpressEntryPoint {
-    
-    	/**
-    	 * Build a new instance.
-    	 */
-    	public EchoEntryPoint() {
-    	}
-    
-    	/**
-    	 * @see org.restexpress.RestExpressEntryPoint#onLoad(org.restexpress.RestExpress)
-    	 */
-    	@Override
-    	public void onLoad(RestExpress restExpress) throws RuntimeException {
-    		restExpress.register(new EchoPlugin());
-    		restExpress.addMessageObserver(new ConsoleAccesLogMessageObserver(System.err));
-    		restExpress.addMessageObserver(new SimpleConsoleLogMessageObserver());
-    	}    
-    
-    }
+public class EchoEntryPoint implements RestExpressEntryPoint {
+
+	/**
+	 * Build a new instance.
+	 */
+	public EchoEntryPoint() {
+	}
+
+	/**
+	 * @see org.restexpress.RestExpressEntryPoint#onLoad(org.restexpress.RestExpress)
+	 */
+	@Override
+	public void onLoad(RestExpress restExpress) throws RuntimeException {
+		restExpress.register(new EchoPlugin());
+		restExpress.addMessageObserver(new ConsoleAccesLogMessageObserver(System.err));
+		restExpress.addMessageObserver(new SimpleConsoleLogMessageObserver());
+	}    
+
+}
 ```
 
 At last, we can wrote our main server classe by using RestExpressLauncher:
 
 ``` java
-    public class Echo {
-    
-    	public static void main(String[] args) {
-    		RestExpressLauncher launcher = new RestExpressLauncher();
-    		launcher.run();
-    	}
-    
-    }
+public class Echo {
+
+	public static void main(String[] args) {
+		RestExpressLauncher launcher = new RestExpressLauncher();
+		launcher.run();
+	}
+
+}
 ```
 
 That all folks !
@@ -121,24 +121,24 @@ Have fun !
 
 By using a little maven plugin like this one:
 
-``` java
-    <plugin>
-    	<groupId>org.intelligents-ia</groupId>
-    	<artifactId>keystone-plugin</artifactId>
-    	<version>${keystone-plugin.version}</version>
-    	<executions>
-    		<execution>
-    			<id>make-assembly</id>
-    			<phase>package</phase>
-    			<configuration>
-    				<mainClass>org.restexpress.RestExpressLauncher</mainClass>
-    			</configuration>
-    			<goals>
-    				<goal>custom</goal>
-    			</goals>
-    		</execution>
-    	</executions>
-    </plugin>
+``` xml
+<plugin>
+	<groupId>org.intelligents-ia</groupId>
+	<artifactId>keystone-plugin</artifactId>
+	<version>${keystone-plugin.version}</version>
+	<executions>
+		<execution>
+			<id>make-assembly</id>
+			<phase>package</phase>
+			<configuration>
+				<mainClass>org.restexpress.RestExpressLauncher</mainClass>
+			</configuration>
+			<goals>
+				<goal>custom</goal>
+			</goals>
+		</execution>
+	</executions>
+</plugin>
 ```
 
 See  [Keystone](https://github.com/geronimo-iia/keystone) project for more information.
