@@ -1,7 +1,19 @@
-Current Developement Version 0.10.4
-------------------------------------
+Current Developement Version
+----------------------------
 
+* Refactor RestExpress class into:
+  -- RestExpressService: main server class
+  -- RestExpress: interface to configure all server settings
+  -- RestExpressLifeCycle: interface which deal with bind(), shutdown() ...
+  -- PluginService and PluginManager: manage plugin registry
+* Fix initialization lifecycle of server and plugin
+* Refactor Plugin interface:
+  -- remove register method (this is the responsability of PluginManager to do it)
+  -- add initialize()/bind()/destroy() methods 
 * A controler method can simply return a File instance, and the show go one. 
+* Extract default content type in finally processor
+* Extract File header management in post processor
+* Fix exception issue on response header: in case of exception, content type and content size header are cleanned, before all finally processor
 * Update on method mapping controller: in case of default mapping, if a method is not present, log a warning rather than raising an exception.
 * Add yaml configuration support
 * create restexpress-XXX module
@@ -45,9 +57,7 @@ Current Developement Version 0.10.4
 * add Slf4jAccessLogMessageObserver to build an access log using SLF4j
 * change default wrapper to ErrorResult
 * add Joda and Guava module for Jackson
-* add Plugin Manager, and remove register process from plugin
-* extract RestExpress Interface and Life cycle
-* channel group is not static. We cab have multiple RestExpress Instance on a single JVM, and shutdown one of them.
+* channel group is not static. We cab have multiple RestExpressService Instance on a single JVM, and shutdown one of them.
 
 Release 0.10.3 - 27 May 2014
 ---------------------------
@@ -408,4 +418,3 @@ Release 0.3
 * Added JSONP support. Use jsonp=<method_name> in query string.
 * Utilized Builder pattern in DefaultPipelineFactory, which is now PipelineBuilder.
 * Externalized DefaultRequestHandler in PipelineBuilder and now supports pre/post processors (with associated interfaces).
-
