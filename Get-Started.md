@@ -141,5 +141,11 @@ By using a little maven plugin like this one:
 </plugin>
 ```
 
+This create an xxx-boot.jar artifact, that you can launch with
+
+``` bash
+java -jar xxx-boot.jar
+```
+
 See  [Keystone](https://github.com/geronimo-iia/keystone) project for more information.
 
