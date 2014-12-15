@@ -1,5 +1,3 @@
-# Get Started
-
 This kickstart project illustrates how to create a simple RestExpress project. 
 You can find all this sources under git folder: restexpress-sample/echo
 
@@ -115,7 +113,7 @@ You can see result by calling :
 
 Have fun !
 
-## a last point: How packaging all my stuff in single jar ?
+## How packaging all my stuff in single jar ?
 
 
 By using a little maven plugin like this one:
