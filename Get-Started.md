@@ -13,6 +13,7 @@ On HTTP GET:
 * this method read query string paramater "echo" and send this value in response body
 
 
+``` java
 	public class EchoController {
 		private static final String ECHO_HEADER = "echo";
 		public String read(Request request, Response response) {
@@ -23,7 +24,7 @@ On HTTP GET:
 			return echo;
 		}
 	}
-
+```
 
 
 ## Adding Routes
@@ -31,7 +32,7 @@ On HTTP GET:
 In order to declare route on our controller, we can write a little plugin or directly declare route using RestExpressService methods.
 But, with this way, extention is more simple.
 
-
+``` java
     public class EchoPlugin extends AbstractPlugin {
     
     	private EchoController controller;
@@ -51,10 +52,13 @@ But, with this way, extention is more simple.
     		controller = null;
     	}
     }
+```
 
 
-
-Here, with  server.uri("/", controller).name("echo.routes"); 
+Here, with  
+``` java
+server.uri("/", controller).name("echo.routes"); 
+```
 we add standard route which can be found on EchoController instance, and name it 'echo.routes'
 
 Simple isn't it ?
@@ -67,6 +71,7 @@ Firt we have to declare an entry point. RestExpressEntryPoint are dynamically lo
 
 This entry point register our plugin EchoPlugin, and add two message observer (one for error, and another one to see http access):
 
+``` java
     public class EchoEntryPoint implements RestExpressEntryPoint {
     
     	/**
@@ -86,11 +91,11 @@ This entry point register our plugin EchoPlugin, and add two message observer (o
     	}    
     
     }
-
+```
 
 At last, we can wrote our main server classe by using RestExpressLauncher:
 
-
+``` java
     public class Echo {
     
     	public static void main(String[] args) {
@@ -99,7 +104,7 @@ At last, we can wrote our main server classe by using RestExpressLauncher:
     	}
     
     }
-
+```
 
 That all folks !
 
@@ -115,6 +120,7 @@ Have fun !
 
 By using a little maven plugin like this one:
 
+``` java
     <plugin>
     	<groupId>org.intelligents-ia</groupId>
     	<artifactId>keystone-plugin</artifactId>
@@ -132,7 +138,7 @@ By using a little maven plugin like this one:
     		</execution>
     	</executions>
     </plugin>
-
+```
 
 See  [Keystone](https://github.com/geronimo-iia/keystone) project for more information.
 
