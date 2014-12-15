@@ -11,10 +11,11 @@ This class make your hight level business process.
 On HTTP GET:
 * read method will be called by default
 * this method read query string paramater "echo" and send this value in response body
+
  
 
     public class EchoController {
-    	public String read(Request request, Response response) {
+        public String read(Request request, Response response) {
     		String echo = request.getHeader("echo");
     		if (echo == null) {
     			return "Please set query-string parameter 'echo' (e.g. ?echo=value)";
