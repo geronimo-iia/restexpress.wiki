@@ -5,6 +5,7 @@ Plugin is a way to extends functionality of {@link RestExpress} by adding pre/po
 
 Plugin interface:
 
+``` java
     public interface Plugin extends Comparable<Plugin> {
     
     	/**
@@ -47,7 +48,7 @@ Plugin interface:
     	 */
     	public int priority();
     }
-
+```
 
 
 
@@ -77,7 +78,7 @@ If the response body is non-null, adds an ETag header.  ETag is computed from th
 
 Example Usage:
 ```Java
-    RestExpress server = new RestExpress();
+    RestExpressService server = new RestExpressService();
     ...
     new CacheControlPlugin()
         .register(server);
@@ -132,7 +133,7 @@ as necessary, using method chaining if desired.
 
 For example:
 ```java
-RestExpress server = new RestExpress()...
+RestExpressService server = new RestExpressService()...
 
 new RoutesPlugin()
 	.flag("public-route")					// optional. Set a flag on the request for this route.
