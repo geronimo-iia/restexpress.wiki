@@ -1,3 +1,53 @@
+# Plugin Interface
+
+Plugin is a way to extends functionality of {@link RestExpress} by adding pre/post/finally processor, serialization provider, declaring routes, etc..
+
+
+Plugin interface:
+
+    public interface Plugin extends Comparable<Plugin> {
+    
+    	/**
+    	 * Called to initialize this {@link Plugin}. Within this method,
+    	 * pre/post-processors can be created, as well as routes injected.
+    	 * 
+    	 * Take care if you need other {@link Plugin} that they can be not yet
+    	 * initialized. In this last case, do your initialization inside
+    	 * {@link #bind(RestExpress)}.
+    	 * 
+    	 * @param server
+    	 *            {@link RestExpress} instance
+    	 */
+    	public void initialize(RestExpress server);
+    
+    	/**
+    	 * 
+    	 * Called during bind of {@link RestExpress}, after all resources have been
+    	 * allocated and/or initialized.
+    	 * 
+    	 * Within this method, this {@link Plugin} can access such details as route
+    	 * metadata, etc.
+    	 * 
+    	 * 
+    	 * @param server
+    	 *            the fully-bound RestExpress server.
+    	 */
+    	public void bind(RestExpress server);
+    
+    	/**
+    	 * Called during RestExpress.shutdown() to release resources held by this
+    	 * {@link Plugin}.
+    	 */
+    	public void destroy(RestExpress server);
+    
+    	/**
+    	 * High priority means that {@link Plugin} will be initialized later
+    	 * 
+    	 * @return priority level for loading order.
+    	 */
+    	public int priority();
+    }
+
 
 
 
