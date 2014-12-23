@@ -13,6 +13,7 @@ Born to be simple, only three things are required to wire up a service:
 3. Service implementation(s), which is/are a simple POJO--no interface or super class
    implementation.
 
+Note: RouteDeclaration will soon support Jax-Rs annotation !
 
 RestExpress is based on those framework:
 * Netty
