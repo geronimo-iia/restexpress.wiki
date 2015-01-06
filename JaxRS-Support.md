@@ -4,7 +4,9 @@ RestExpress support a subset of standardized JaxRs-API.
 
 ## @Path
 
-For now, Path annotation is only supported on classe.
+Path annotation is supported on classe and method.
+For now, path parameter should not contains regular expression (This will come later).
+You can have path like this : '/myapi/{id}/resource.{format}'
 
 ## @HEAD, @GET, @POST, @PUT, @DELETE, @OPTIONS Support
 
