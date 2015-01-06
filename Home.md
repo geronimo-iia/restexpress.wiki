@@ -22,6 +22,7 @@ RestExpress is based on those framework:
 * Joda
 * SLF4j
 * Mvel
+* Jaxrs-api
 
 And, with optional Plugins:
 * Xstream
