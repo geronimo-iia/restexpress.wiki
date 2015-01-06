@@ -6,6 +6,7 @@
   * [Response](https://github.com/geronimo-iia/RestExpress/wiki/RestExpress-Response)
   * [Date Format](https://github.com/geronimo-iia/RestExpress/wiki/Date-Format-Support)
   * [Plugins](https://github.com/geronimo-iia/RestExpress/wiki/Plugins)
+  * [JAXRS](https://github.com/geronimo-iia/restexpress/wiki/JaxRS-Support)
 * [Build](https://github.com/geronimo-iia/RestExpress/wiki/Build)
 * [Next Evolution](https://github.com/geronimo-iia/RestExpress/wiki/Next-Evolution)
 * [Change Log / Release Notes](https://github.com/geronimo-iia/RestExpress/wiki/Change-Log---Release-Notes)
