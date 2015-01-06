@@ -4,6 +4,7 @@
 	* POST --> create(Request, Response)
 	* DELETE --> delete(Request, Response)
 
+* Request and Response parameter are optional. 
 
 * You can choose to return objects from the methods, if desired, which will be returned to the client in the body of the response.  
   The object will be marshaled into JSON or XML, depending on the default or based on the format in the request (e.g. '.xml' or '?format=xml').
