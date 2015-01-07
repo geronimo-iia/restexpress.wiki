@@ -10,10 +10,11 @@ Born to be simple, only three things are required to wire up a service:
 1. The main class which utilizes the RestExpress DSL to create a server instance.
 2. A RouteDeclaration extender (much like routes.rb in a Rails app), which uses a DSL for the
    declaration of supported URLs and HTTP methods of the service(s) in its defineRoutes() method.
+   RouteDeclaration support Jax-Rs annotation !
 3. Service implementation(s), which is/are a simple POJO--no interface or super class
    implementation.
 
-Note: RouteDeclaration will soon support Jax-Rs annotation !
+
 
 RestExpress is based on those framework:
 * Netty
