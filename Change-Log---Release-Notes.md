@@ -1,6 +1,12 @@
 Current Developement Version
 ----------------------------
 
+* Add JaxRS-API :
+  * annotation support to declare route
+  * annotation support to map Path Parameter and Query Parameter
+  * Use StatusType, and refactor Request/Response class in order to be more "jaxrs compliant"
+* add Invoker controller API (mandatory to support JAX RS)
+* remove duplicated code and delete old http module
 * Refactor RestExpress class into:
   * RestExpressService: main server class
   * RestExpress: interface to configure all server settings
