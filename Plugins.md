@@ -90,21 +90,24 @@ An example LastModifiedHeaderPostprocessor:
 public class LastModifiedHeaderPostprocessor
 implements Postprocessor
 {
-	DateAdapter fmt = new HttpHeaderTimestampAdapter();
+	
+    @Override
+    public void process(MessageContext context) {
+        if (!context.getRequest().isMethodGet())
+            return;
+        Response response = context.getResponse();
+        if (!response.hasEntity())
+            return;
 
-	@Override
-	public void process(Request request, Response response)
-	{
-		if (!request.isMethodGet()) return;
-		if (!response.hasBody()) return;
+        if (!response.hasHeader(HttpHeader.LAST_MODIFIED)) {
+            Object body = response.getEntity();
+            if (TimeStamped.class.isAssignableFrom(body.getClass())) {
+                response.addHeader(HttpHeader.LAST_MODIFIED,
+                        HttpDateTimeFormat.RFC_1123.format(((TimeStamped) body).updateAt()));
+            }
+        }
 
-		Object body = response.getBody();
-
-		if (!response.hasHeader(LAST_MODIFIED) && body instanceof Timestamped)
-		{
-			response.addHeader(LAST_MODIFIED, fmt.format(((Timestamped) body).getUpdatedAt()));
-		}
-	}
+    }
 }
 ```
 
