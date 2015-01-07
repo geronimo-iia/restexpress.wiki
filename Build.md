@@ -4,7 +4,7 @@ A usual, simply do a 'mvn clean install"
 
 ## Project Tree and Module
 
-* restexpress-http: Http standard Definition without external dependencies (See readme file in the module).
+
 * restexpress-common: Common Definition which can be used by Server and a Java Client
 * restexpress-core: server implementation
 * restexpress-server: server distribution, with cache and route plugin activated
